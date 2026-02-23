@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For You...</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(-45deg, #ff9a9e, #fecfef, #fcb69f, #ffdde1);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      color: black;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    @keyframes gradientMove {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    .emoji {
+      font-size: 55px;
+      margin-bottom: 30px;
+    }
+
+    .countdown {
+      display: flex;
+      gap: 30px;
+      font-size: 34px;
+      letter-spacing: 2px;
+      transition: opacity 0.5s ease;
+    }
+
+    .time-box {
+      background: rgba(255,255,255,0.2);
+      padding: 20px 25px;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      min-width: 80px;
+      transition: opacity 0.4s ease;
+    }
+
+    .label {
+      font-size: 14px;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    #message {
+      display: none;
+      font-size: 34px;
+      width: 75%;
+      line-height: 1.8;
+      margin-top: 50px;
+      opacity: 0;
+      transition: opacity 3s ease;
+    }
+
+    .heart {
+      position: absolute;
+      color: rgba(255,255,255,0.4);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+      30% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="emoji">🥺🥀</div>
+
+<div id="countdown" class="countdown">
+  <div>
+    <div id="hours" class="time-box">00</div>
+    <div class="label">HOURS</div>
+  </div>
+  <div>
+    <div id="minutes" class="time-box">00</div>
+    <div class="label">MIN</div>
+  </div>
+  <div>
+    <div id="seconds" class="time-box">00</div>
+    <div class="label">SEC</div>
+  </div>
+</div>
+
+<div id="message">
+  You were once my favorite person…<br><br>
+
+  And even though we’re not the same anymore,<br>
+  I’ll always be grateful for what we had.<br><br>
+
+  I don’t hate you.<br>
+  I just learned to let go.<br><br>
+
+  I hope life gives you everything<br>
+  you once wished for with me.<br><br>
+
+  Goodbye… 🤍
+</div>
+
+<script>
+
+  // ✅ 5 MINUTE COUNTDOWN
+  var countDownDate = new Date().getTime() + (1 * 60 * 1000);
+
+  var x = setInterval(function() {
+
+    var now = new Date().getTime();
+    var distance = countDownDate - now;
+
+    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    function updateSmooth(element, value) {
+      element.style.opacity = 0;
+      setTimeout(() => {
+        element.innerHTML = value < 10 ? "0" + value : value;
+        element.style.opacity = 1;
+      }, 200);
+    }
+
+    if (distance > 0) {
+      updateSmooth(document.getElementById("hours"), hours);
+      updateSmooth(document.getElementById("minutes"), minutes);
+      updateSmooth(document.getElementById("seconds"), seconds);
+    } else {
+      clearInterval(x);
+      document.getElementById("countdown").style.opacity = 0;
+      setTimeout(() => {
+        document.getElementById("countdown").style.display = "none";
+        var msg = document.getElementById("message");
+        msg.style.display = "block";
+        setTimeout(() => { msg.style.opacity = 1; }, 200);
+      }, 500);
+    }
+
+  }, 1000);
+
+  // 💗 Floating hearts
+  setInterval(function() {
+    var heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = ["❤","💗","💖","🤍"][Math.floor(Math.random()*4)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 5 + 4) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+      heart.remove();
+    }, 9000);
+  }, 300);
+
+</script>
+
+</body>
+</html>
